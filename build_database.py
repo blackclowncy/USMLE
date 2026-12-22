@@ -3,91 +3,243 @@ import re
 import json
 import sys
 
+LATEX_SYMBOLS = {
+    r'\rightarrow': '→', r'\to': '→', r'\longrightarrow': '→', r'\Rightarrow': '⇒', r'\implies': '⇒',
+    r'\leftarrow': '←', r'\longleftarrow': '←', r'\Leftarrow': '⇐',
+    r'\leftrightarrow': '↔', r'\rightleftharpoons': '⇌', r'\iff': '⇔',
+    r'\uparrow': '↑', r'\downarrow': '↓', r'\updownarrow': '↕',
+    r'\alpha': 'α', r'\beta': 'β', r'\gamma': 'γ', r'\delta': 'δ', r'\epsilon': 'ε', r'\varepsilon': 'ε',
+    r'\zeta': 'ζ', r'\eta': 'η', r'\theta': 'θ', r'\iota': 'ι', r'\kappa': 'κ', r'\lambda': 'λ',
+    r'\mu': 'μ', r'\nu': 'ν', r'\xi': 'ξ', r'\pi': 'π', r'\rho': 'ρ', r'\sigma': 'σ', r'\tau': 'τ',
+    r'\upsilon': 'υ', r'\phi': 'φ', r'\varphi': 'φ', r'\chi': 'χ', r'\psi': 'ψ', r'\omega': 'ω',
+    r'\Alpha': 'Α', r'\Beta': 'Β', r'\Gamma': 'Γ', r'\Delta': 'Δ', r'\Theta': 'Θ', r'\Lambda': 'Λ',
+    r'\Xi': 'Ξ', r'\Pi': 'Π', r'\Sigma': 'Σ', r'\Phi': 'Φ', r'\Psi': 'Ψ', r'\Omega': 'Ω',
+    r'\times': '×', r'\div': '÷', r'\cdot': '·', r'\bullet': '•', r'\pm': '±', r'\mp': '∓',
+    r'\approx': '≈', r'\equiv': '≡', r'\neq': '≠', r'\ne': '≠', r'\leq': '≤', r'\le': '≤',
+    r'\geq': '≥', r'\ge': '≥', r'\propto': '∝', r'\infty': '∞', r'\sim': '∼', r'\cong': '≅',
+    r'\dashv': '⊣', r'\vdash': '⊢', r'\partial': '∂', r'\nabla': '∇', r'\sum': '∑',
+    r'\degree': '°', r'\circ': '°', r'\prime': '′', r'\micro': 'μ',
+    r'\left': '', r'\right': '', r'\quad': ' ', r'\qquad': '  ', r'\,': ' ', r'\;': ' ', r'\!': '',
+}
+
+def _extract_brace_arg(s, pos):
+    if pos >= len(s) or s[pos] != '{':
+        return None, pos
+    depth = 0
+    for j in range(pos, len(s)):
+        if s[j] == '{':
+            depth += 1
+        elif s[j] == '}':
+            depth -= 1
+            if depth == 0:
+                return s[pos + 1:j], j + 1
+    return None, pos
+
+def _replace_fracs(s):
+    out = []
+    i = 0
+    while i < len(s):
+        idx = s.find(r'\frac', i)
+        if idx == -1:
+            out.append(s[i:])
+            break
+        out.append(s[i:idx])
+        j = idx + 5
+        while j < len(s) and s[j].isspace():
+            j += 1
+        num, j1 = _extract_brace_arg(s, j)
+        while j1 < len(s) and s[j1].isspace():
+            j1 += 1
+        den, j2 = _extract_brace_arg(s, j1)
+        if num is not None and den is not None:
+            out.append(f'({_replace_fracs(num)})/({_replace_fracs(den)})')
+            i = j2
+        else:
+            out.append(s[idx:idx + 5])
+            i = idx + 5
+    return ''.join(out)
+
+def _convert_latex_expr(expr):
+    s = expr.strip()
+    # \xrightarrow{label}
+    s = re.sub(r'\\xrightarrow\s*\{([^}]*)\}', r'→(\1)', s)
+    # \text{...}, \mathrm{...}, \mathbf{...}, \textbf{...}, \textit{...}
+    for _ in range(4):
+        s = re.sub(r'\\(?:text|mathrm|mathbf|textbf|textit|operatorname)\s*\{([^{}]*)\}', r'\1', s)
+    # Balanced \frac{a}{b} (supports nested braces like AUC_{oral})
+    s = _replace_fracs(s)
+    # \sqrt{a}
+    s = re.sub(r'\\sqrt\s*\{([^{}]*)\}', r'√(\1)', s)
+    # \dot{V} -> V̇
+    s = re.sub(r'\\dot\s*\{?([A-Za-z])\}?', lambda m: m.group(1) + '\u0307', s)
+    # Replace named commands (longest first to prevent prefix collisions)
+    for k in sorted(LATEX_SYMBOLS.keys(), key=len, reverse=True):
+        if k in s:
+            if k.isalpha() or (k.startswith('\\') and k[1:].isalpha()):
+                s = re.sub(re.escape(k) + r'(?![A-Za-z])', LATEX_SYMBOLS[k], s)
+            else:
+                s = s.replace(k, LATEX_SYMBOLS[k])
+    # Superscripts & subscripts (repeat for nested cases)
+    for _ in range(2):
+        s = re.sub(r'\^\{([^{}]+)\}', r'<sup>\1</sup>', s)
+        s = re.sub(r'_\{([^{}]+)\}', r'<sub>\1</sub>', s)
+    s = re.sub(r'\^([A-Za-z0-9+\-′]+)', r'<sup>\1</sup>', s)
+    s = re.sub(r'_([A-Za-z0-9]+)', r'<sub>\1</sub>', s)
+    # Remove leftover stray backslashes on known math operators
+    s = re.sub(r'\\log(?![A-Za-z])', 'log', s)
+    s = re.sub(r'\\ln(?![A-Za-z])', 'ln', s)
+    s = re.sub(r'\\exp(?![A-Za-z])', 'exp', s)
+    s = re.sub(r'\\max(?![A-Za-z])', 'max', s)
+    s = re.sub(r'\\min(?![A-Za-z])', 'min', s)
+    s = s.replace(r'\%', '%')
+    return s
+
+def latex_to_unicode_html(text):
+    if not text or ('$' not in text and '\\' not in text):
+        return text
+    # Display math $$...$$ first
+    text = re.sub(r'\$\$([^$]{1,400})\$\$', lambda m: _convert_latex_expr(m.group(1)), text)
+    # Inline math $...$ (skip pure currency numbers like $50 or $100)
+    def repl(m):
+        inner = m.group(1)
+        if re.fullmatch(r'\s*\d+(?:[.,]\d+)?\s*', inner):
+            return m.group(0)
+        return _convert_latex_expr(inner)
+    text = re.sub(r'\$([^$\n]{1,350})\$', repl, text)
+    # Handle any bare LaTeX commands outside $...$
+    if '\\' in text:
+        text = _replace_fracs(text)
+        for _ in range(2):
+            text = re.sub(r'\\(?:text|mathrm|mathbf|textbf|textit)\s*\{([^{}]*)\}', r'\1', text)
+        for k in sorted(LATEX_SYMBOLS.keys(), key=len, reverse=True):
+            if k in text:
+                if k.isalpha() or (k.startswith('\\') and k[1:].isalpha()):
+                    text = re.sub(re.escape(k) + r'(?![A-Za-z])', LATEX_SYMBOLS[k], text)
+                else:
+                    text = text.replace(k, LATEX_SYMBOLS[k])
+    return text
+
+def _format_inline_md(s):
+    s = latex_to_unicode_html(s)
+    s = re.sub(r'\*\*(.*?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'(?<!\*)\*([^*\n]+)\*(?!\*)', r'<em>\1</em>', s)
+    return s
+
+def _render_md_table(table_lines):
+    rows = []
+    for ln in table_lines:
+        stripped = ln.strip().strip('|')
+        cells = [c.strip() for c in stripped.split('|')]
+        # Skip separator row like :--- | :---: | ---
+        if all(re.fullmatch(r':?-{2,}:?', c.replace(' ', '')) for c in cells if c != ''):
+            continue
+        rows.append(cells)
+    if not rows:
+        return ''
+    head = ''.join(f'<th>{_format_inline_md(c)}</th>' for c in rows[0])
+    body_rows = []
+    for r in rows[1:]:
+        body_rows.append('<tr>' + ''.join(f'<td>{_format_inline_md(c)}</td>' for c in r) + '</tr>')
+    return f'<div class="exp-table-wrap"><table class="exp-table"><thead><tr>{head}</tr></thead><tbody>{"".join(body_rows)}</tbody></table></div>'
+
 def convert_markdown_to_html(md_text, edu_fallback=None):
     if not md_text:
         return ""
-    
-    # Extract Educational Objective if present to render as a distinct callout card
-    edu_match = re.search(r'#{4,5}\s*(?:\d+\.\s*)?Educational Objective[^:]*:\s*(.*)', md_text, re.DOTALL | re.IGNORECASE)
+
+    # Strip trailing horizontal rule separators
+    md_text = re.sub(r'\n\s*---+\s*$', '', md_text.strip())
+
+    # Extract Educational Objective (supports v2 & legacy headers)
+    edu_match = re.search(
+        r'#{4,5}\s*(?:\d+\.\s*)?Educational Objective[^\n\r]*\n?(.*)',
+        md_text,
+        re.DOTALL | re.IGNORECASE
+    )
     edu_html = ""
     body_text = md_text
-    
+
     edu_content = None
     if edu_match:
-        edu_content = edu_match.group(1).strip()
+        edu_content = re.sub(r'\n\s*---+\s*$', '', edu_match.group(1).strip()).strip()
         body_text = md_text[:edu_match.start()].strip()
     elif edu_fallback:
         edu_content = edu_fallback.strip()
-    
+
     if edu_content:
-        clean_edu = re.sub(r'\*\*(.*?)\*\*', r'<strong class="text-[#181d24] font-bold">\1</strong>', edu_content)
-        clean_edu = re.sub(r'\*(.*?)\*', r'<em class="italic text-[#4a453c]">\1</em>', clean_edu)
+        clean_edu = _format_inline_md(edu_content).replace('\n', ' ')
         edu_html = (
             f'<div class="exp-edu-card">'
             f'<div class="exp-edu-title">'
             f'<span class="material-symbols-outlined text-[20px]">school</span>'
-            f'<span>Educational Objective / USMLE High-Yield Takeaway</span>'
+            f'<span>Educational Objective / High-Yield Pearl</span>'
             f'</div>'
             f'<p class="exp-edu-text">{clean_edu}</p>'
             f'</div>'
         )
 
-    # Format Distractor Analysis header (English only)
-    body_text = re.sub(
-        r'#{4,5}\s*(?:\d+\.\s*)?(?:Comprehensive\s+)?Distractor Analysis[^:]*:?', 
-        r'<div class="exp-section-title"><span class="material-symbols-outlined text-[18px]">rule</span><span>Distractor Analysis</span></div>', 
-        body_text, 
-        flags=re.IGNORECASE
-    )
-    
-    # Format Explanation header (English only)
-    body_text = re.sub(
-        r'#{4,5}\s*(?:High-Yield Mechanism[^:\n\r]*|High-Yield Pathophysiological Explanation|Detailed Explanations?|Explanation):?',
-        r'<div class="exp-mech-title"><span class="material-symbols-outlined text-[18px]">auto_stories</span><span>Explanation &amp; Mechanism Breakdown</span></div>',
-        body_text,
-        flags=re.IGNORECASE
-    )
-
-    # Format Section headers
-    body_text = re.sub(
-        r'#####\s*(\d+\.\s*[^\n\r]+)',
-        r'<div class="exp-heading"><span class="exp-heading-dot"></span><span>\1</span></div>',
-        body_text
-    )
-
-    # Replace bold & italic
-    body_text = re.sub(r'\*\*(.*?)\*\*', r'<strong class="text-[#181d24] font-bold">\1</strong>', body_text)
-    body_text = re.sub(r'\*(.*?)\*', r'<em class="italic text-[#4a453c]">\1</em>', body_text)
-
-    # Process lines: bullets and paragraphs
     lines = body_text.split('\n')
     formatted_lines = []
-    
-    for line in lines:
-        s = line.strip()
-        if not s:
+    i = 0
+    while i < len(lines):
+        raw = lines[i]
+        s = raw.strip()
+        if not s or re.fullmatch(r'---+', s):
+            i += 1
             continue
-        if s.startswith('- ') or s.startswith('* '):
-            item_text = s[2:]
-            # Check if option letter like (A): or **(A)**:
-            opt_tag_m = re.match(r'^(?:\(|<strong>\()?([A-E])(?:\)|<\/strong>\))?:?\s*(.*)', item_text)
-            if opt_tag_m and len(opt_tag_m.group(1)) == 1:
-                letter = opt_tag_m.group(1)
-                rest = opt_tag_m.group(2)
-                formatted_lines.append(
-                    f'<div class="exp-opt-box"><span class="exp-badge">{letter}</span><div class="exp-text">{rest}</div></div>'
-                )
-            else:
-                formatted_lines.append(
-                    f'<div class="exp-bullet-row"><span class="exp-bullet-dot">•</span><div class="exp-text">{item_text}</div></div>'
-                )
-        elif s.startswith('<div') or s.startswith('</div') or s.startswith('<h') or s.startswith('</h'):
-            formatted_lines.append(s)
-        else:
-            formatted_lines.append(f'<p class="exp-p">{s}</p>')
 
-    res = "".join(formatted_lines) + edu_html
-    return res
+        # Markdown Table block
+        if s.startswith('|') and s.endswith('|') and s.count('|') >= 2:
+            tbl = []
+            while i < len(lines) and lines[i].strip().startswith('|') and lines[i].strip().endswith('|'):
+                tbl.append(lines[i])
+                i += 1
+            formatted_lines.append(_render_md_table(tbl))
+            continue
+
+        # Headers
+        if re.match(r'^#{4,5}\s*(?:\d+\.\s*)?(?:Comprehensive\s+)?Distractor Analysis', s, re.I):
+            formatted_lines.append('<div class="exp-section-title"><span class="material-symbols-outlined text-[18px]">rule</span><span>Distractor Analysis</span></div>')
+            i += 1
+            continue
+        if re.match(r'^#{4,5}\s*(?:\d+\.\s*)?High-Yield Foundational Comparison Matrix', s, re.I):
+            formatted_lines.append('<div class="exp-matrix-title"><span class="material-symbols-outlined text-[18px]">table_chart</span><span>Comparison Matrix</span></div>')
+            i += 1
+            continue
+        if re.match(r'^#{4,5}\s*(?:Focused Foundational Science Explanation|High-Yield Mechanism[^:\n\r]*|High-Yield Pathophysiological Explanation|Detailed Explanations?|Explanation)', s, re.I):
+            formatted_lines.append('<div class="exp-mech-title"><span class="material-symbols-outlined text-[18px]">auto_stories</span><span>Explanation &amp; Mechanism Breakdown</span></div>')
+            i += 1
+            continue
+        hm = re.match(r'^#{4,5}\s*(.+)$', s)
+        if hm:
+            heading_txt = _format_inline_md(hm.group(1).strip().rstrip(':'))
+            formatted_lines.append(f'<div class="exp-heading"><span class="exp-heading-dot"></span><span>{heading_txt}</span></div>')
+            i += 1
+            continue
+
+        # List items (option boxes or bullets)
+        if s.startswith('- ') or s.startswith('* ') or re.match(r'^\d+\.\s+', s):
+            if s.startswith('- ') or s.startswith('* '):
+                item_text = _format_inline_md(s[2:].strip())
+                opt_tag_m = re.match(r'^(?:\(|<strong>\()?([A-E])(?:\)|</strong>\))?:?\s*(.*)', item_text)
+                if opt_tag_m and len(opt_tag_m.group(1)) == 1 and re.match(r'^(?:\(|<strong>\()[A-E](?:\)|</strong>\))', item_text):
+                    letter = opt_tag_m.group(1)
+                    rest = opt_tag_m.group(2).lstrip(':- ').strip()
+                    formatted_lines.append(
+                        f'<div class="exp-opt-box"><span class="exp-badge">{letter}</span><div class="exp-text">{rest}</div></div>'
+                    )
+                else:
+                    formatted_lines.append(
+                        f'<div class="exp-bullet-row"><span class="exp-bullet-dot">•</span><div class="exp-text">{item_text}</div></div>'
+                    )
+            else:
+                formatted_lines.append(f'<div class="exp-bullet-row"><span class="exp-bullet-dot">•</span><div class="exp-text">{_format_inline_md(s)}</div></div>')
+            i += 1
+            continue
+
+        formatted_lines.append(f'<p class="exp-p">{_format_inline_md(s)}</p>')
+        i += 1
+
+    return "".join(formatted_lines) + edu_html
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SYSTEMIC_PATHOLOGY_DIR = os.path.join(BASE_DIR, 'Systemic Pathology QA')
@@ -734,6 +886,14 @@ PHYSIOLOGY_CHAPTERS = [
         "description": "DHPR/RyR1 dynamics, calcium-induced calcium release, cross-bridge cycling, smooth muscle calmodulin/MLCK cascade, and malignant hyperthermia."
     },
     {
+        "id": "Ch05b_Excitation_Contraction_Coupling_and_Muscle_Mechanics",
+        "name": "Ch05B Excitation-Contraction Coupling & Muscle Mechanics",
+        "dirName": "Ch05_Excitation_Contraction_Coupling_and_Muscle_Mechanics",
+        "totalQuestions": 150,
+        "status": "active",
+        "description": "Integrated excitation-contraction coupling, troponin-tropomyosin conformational regulation, cross-bridge mechanics, and skeletal/smooth muscle physiology."
+    },
+    {
         "id": "Ch06_Skeletal_Muscle_Mechanics",
         "name": "Ch06 Skeletal Muscle Mechanics",
         "dirName": "Ch06_Skeletal_Muscle_Mechanics",
@@ -878,6 +1038,14 @@ PHYSIOLOGY_CHAPTERS = [
         "description": "Supraoptic and paraventricular nuclei, ADH (V1/V2 receptors), oxytocin, plasma osmolality vs volume regulation, diabetes insipidus, and SIADH."
     },
     {
+        "id": "Ch23b_Posterior_Pituitary_Gland",
+        "name": "Ch23B Posterior Pituitary Gland (Supplemental Set)",
+        "dirName": "Ch23_Posterior_Pituitary_Gland",
+        "totalQuestions": 150,
+        "status": "active",
+        "description": "Supplemental NBME v2 set covering neurohypophysis embryology, ADH/oxytocin synthesis and axonal transport, V1/V2 signaling, DI, and SIADH."
+    },
+    {
         "id": "Ch24_Adrenal_Cortex",
         "name": "Ch24 Adrenal Cortex",
         "dirName": "Ch24_Adrenal_Cortex",
@@ -950,6 +1118,14 @@ PHYSIOLOGY_CHAPTERS = [
         "description": "Interstitial cells of Cajal, slow waves, enteric nervous system (Auerbach & Meissner plexuses), esophageal peristalsis, lower esophageal sphincter, and migrating motor complex (MMC)."
     },
     {
+        "id": "Ch32b_GI_Overview_and_Motility",
+        "name": "Ch32B GI Overview & Motility (Supplemental Set)",
+        "dirName": "Ch32_GI_Overview_and_Motility",
+        "totalQuestions": 150,
+        "status": "active",
+        "description": "Supplemental NBME v2 set covering enteric neural control, GI smooth muscle slow waves, swallowing, gastric emptying, and MMC."
+    },
+    {
         "id": "Ch33_Gastrointestinal_Secretions",
         "name": "Ch33 Gastrointestinal Secretions",
         "dirName": "Ch33_Gastrointestinal_Secretions",
@@ -958,12 +1134,28 @@ PHYSIOLOGY_CHAPTERS = [
         "description": "Gastric parietal cell H+/K+-ATPase (gastrin, histamine, ACh stimulation), somatostatin inhibition, pancreatic acinar vs ductal HCO3- secretion, and bile acid enterohepatic circulation."
     },
     {
+        "id": "Ch33b_GI_Secretions_Salivary_Gastric_Pancreatic",
+        "name": "Ch33B GI Secretions: Salivary, Gastric & Pancreatic",
+        "dirName": "Ch33_GI_Secretions_Salivary_Gastric_Pancreatic",
+        "totalQuestions": 150,
+        "status": "active",
+        "description": "Supplemental NBME v2 set covering salivary modification, gastric acid regulation, pancreatic ductal/acinar secretion, and biliary physiology."
+    },
+    {
         "id": "Ch34_Gastrointestinal_Digestion_and_Absorption",
         "name": "Ch34 Gastrointestinal Digestion and Absorption",
         "dirName": "Ch34_Gastrointestinal_Digestion_and_Absorption",
         "totalQuestions": 150,
         "status": "active",
         "description": "Luminal & brush border carbohydrate digestion (SGLT1, GLUT5, GLUT2), protein digestion & peptide transport, lipid micelle absorption & chylomicron formation, and vitamin/mineral uptake."
+    },
+    {
+        "id": "Ch34b_GI_Digestion_and_Absorption",
+        "name": "Ch34B GI Digestion & Absorption (Supplemental Set)",
+        "dirName": "Ch34_GI_Digestion_and_Absorption",
+        "totalQuestions": 150,
+        "status": "active",
+        "description": "Supplemental NBME v2 set covering enzymatic digestion, brush border transporters, lipid emulsification/micelles, and micronutrient absorption."
     },
     {
         "id": "Ch35_Exercise_Physiology_and_Extreme_Environment_Acclimatization",
@@ -1478,24 +1670,29 @@ def parse_discipline(discipline_name, base_dir, chapters_metadata, start_id):
                     opts_alt = re.findall(r'^\s*[-*]?\s*\(([A-E])\)\s+([^\n\r]+)', opts_section, re.MULTILINE)
                     options = [o[1].strip() for o in opts_alt]
 
-                # Explanation text
-                exp_m = re.search(r'####\s*(?:High-Yield Mechanism[^:\n\r]*|High-Yield Pathophysiological Explanation|Detailed Explanations?|Explanation):?\s*(.*)', qb, re.DOTALL)
+                # Explanation text (supports v2 Focused Foundational Science Explanation & legacy headers)
+                exp_m = re.search(r'####\s*(?:Focused Foundational Science Explanation|High-Yield Mechanism[^:\n\r]*|High-Yield Pathophysiological Explanation|Detailed Explanations?|Explanation):?\s*(.*)', qb, re.DOTALL | re.IGNORECASE)
                 exp_text = exp_m.group(1).strip() if exp_m else ''
 
                 # Educational objective
-                edu_m = re.search(r'#{4,5}\s*(?:\d+\.\s*)?Educational Objective[^:]*:\s*(.*)', qb, re.DOTALL)
-                edu_text = edu_m.group(1).strip() if edu_m else ''
+                edu_m = re.search(r'#{4,5}\s*(?:\d+\.\s*)?Educational Objective[^\n\r]*\n?(.*)', qb, re.DOTALL | re.IGNORECASE)
+                edu_text = re.sub(r'\n\s*---+\s*$', '', edu_m.group(1).strip()).strip() if edu_m else ''
                 if not edu_text and core_m:
                     edu_text = core_m.group(1).strip()
 
                 # Split vignette into stem and leadQuestion
-                sentences = re.split(r'(?<=[.?!])\s+(?=[A-Z])', vig_text)
+                vig_clean = latex_to_unicode_html(vig_text)
+                sentences = re.split(r'(?<=[.?!])\s+(?=[A-Z])', vig_clean)
                 if len(sentences) > 1 and sentences[-1].strip().endswith('?'):
                     lead_q = sentences[-1].strip()
                     stem = ' '.join(sentences[:-1]).strip()
                 else:
                     lead_q = 'Which of the following is the most likely diagnosis or underlying mechanism?'
-                    stem = vig_text
+                    stem = vig_clean
+
+                clean_options = [latex_to_unicode_html(o) for o in options]
+                clean_title = latex_to_unicode_html(title_m.group(2).strip()) if title_m else f'Question {chap_q_count + 1}'
+                clean_obj = latex_to_unicode_html(edu_text)[:350]
 
                 # Render formatted explanation HTML
                 exp_html = convert_markdown_to_html(exp_text, edu_fallback=edu_text)
@@ -1505,7 +1702,7 @@ def parse_discipline(discipline_name, base_dir, chapters_metadata, start_id):
                     'discipline': discipline_name,
                     'disciplineId': discipline_name.lower(),
                     'qNum': int(title_m.group(1)) if title_m else chap_q_count + 1,
-                    'title': title_m.group(2).strip() if title_m else f'Question {chap_q_count + 1}',
+                    'title': clean_title,
                     'chapter': chap["id"],
                     'chapterName': chap["name"],
                     'block': b_name,
@@ -1513,10 +1710,10 @@ def parse_discipline(discipline_name, base_dir, chapters_metadata, start_id):
                     'subtag': core_m.group(1).strip()[:100] if core_m else chap["name"],
                     'stem': stem,
                     'leadQuestion': lead_q,
-                    'options': options,
+                    'options': clean_options,
                     'correct': ans_m.group(1).upper() if ans_m else 'A',
                     'explanation': exp_html,
-                    'rawObjective': edu_text[:350],
+                    'rawObjective': clean_obj,
                     'flagged': False,
                     'answered': False
                 })
@@ -1603,7 +1800,7 @@ def build_database():
             "step": 1,
             "count": len(physiology_questions),
             "status": "active",
-            "description": "Comprehensive cellular, neuromuscular, organ system, and environmental physiology (35 chapters)"
+            "description": "Comprehensive cellular, neuromuscular, organ system, and environmental physiology (40 chapters)"
         },
         {
             "id": "Anatomy",
@@ -1633,8 +1830,8 @@ def build_database():
 
     # Write questions_data.js (Manifest)
     with open(output_js_path, 'w', encoding='utf-8') as out_f:
-        out_f.write("// Autogenerated USMLE Step 1 Comprehensive Question Bank Manifest\n")
-        out_f.write("// Contains metadata for Pathology (4,950 Qs), Pharmacology (1,800 Qs), Biochemistry & Genetics (3,750 Qs), Physiology (5,250 Qs), Anatomy & Embryology (3,150 Qs), Behavioral Science & Psychiatry (2,100 Qs), and Microbiology & Immunology (3,150 Qs) - Total 24,150 Qs across 161 Chapters\n\n")
+        out_f.write("// Autogenerated USMLE Step 1 (v2 NBME Standard) Comprehensive Question Bank Manifest\n")
+        out_f.write("// Contains metadata for Pathology (4,950 Qs), Pharmacology (1,800 Qs), Biochemistry & Genetics (3,750 Qs), Physiology (6,000 Qs), Anatomy & Embryology (3,150 Qs), Behavioral Science & Psychiatry (2,100 Qs), and Microbiology & Immunology (3,150 Qs) - Total 24,900 Qs across 166 Chapters\n\n")
         out_f.write("window.USMLE_QUESTIONS = window.USMLE_QUESTIONS || [];\n\n")
         out_f.write("window.USMLE_DISCIPLINES = ")
         json.dump(disciplines_metadata, out_f, ensure_ascii=False, indent=2)
@@ -1676,7 +1873,7 @@ def build_database():
     # Write questions_data_physiology.js
     phys_js_path = os.path.join(current_dir, 'questions_data_physiology.js')
     with open(phys_js_path, 'w', encoding='utf-8') as out_f:
-        out_f.write("// Autogenerated USMLE Step 1 - Physiology Question Bank (5,250 Questions)\n\n")
+        out_f.write("// Autogenerated USMLE Step 1 - Physiology Question Bank (6,000 Questions)\n\n")
         out_f.write("window.USMLE_PHYSIOLOGY_CHAPTERS = ")
         json.dump(sanitize_chapters(PHYSIOLOGY_CHAPTERS), out_f, ensure_ascii=False, indent=2)
         out_f.write(";\n\n")

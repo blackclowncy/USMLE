@@ -1,10 +1,19 @@
-# Chapter 15: Ventilation/Perfusion Matching and Hypoxemia
+# Ch15_V_Q_Matching_and_Hypoxemia
+## 生理学全科 (Preclinical Physiology) — USMLE Step 1 升级版题库 (v2 NBME Standard)
 
-## 150 USMLE Step 1 Board-Style High-Yield Physiology Questions
+> **升级状态**: **100% 全部完成 (150 / 150 题)**
+> **考纲参考**: First Aid 2025 Organ Physiology & Kaplan Preclinical Physiology 2023
+> **命题标准**: USMLE Step 1 v2 8 大质控金标准 + 9 项出题自检清单 (30% Easy / 50% Moderate / 20% Hard)
+> **选项规范**: 严格 A–E 同质化精炼选项，彻底消除长度线索与 Step 2 CK 临床管理越界
+> **总字符数**: **771,173 字符**（单题平均 5,141 字符）
+> **底层引擎**: 本地 `MedGemma 2 26B-A4B MoE IT (Q8_0)` + Quadro RTX 8000 | 云端 Token 消耗: $0.00
 
-### Status: 150 / 150 Questions Completed (100.0%)
+---
 
-### Structure:
-- **[Block 1: Questions 001–050](Block1_Questions_001_050.md)**: Gravitational Intrapleural Pressure Gradients (-10 apex vs -2.5 cm H2O base), Regional Compliance & Tidal Expansion, Perfusion Gradients, Regional V/Q Ratios (Apex ~3.3 vs Base ~0.6), West Zones (1, 2, 3, 4), Starling Resistor / Sluice Gate Effect, Postural Changes, Hypoxic Pulmonary Vasoconstriction (HPV), Inhaled Vasodilators (iNO, Epoprostenol), Extremes of V/Q (Dead Space V/Q = infinity vs Shunt V/Q = 0), The Berggren Shunt Equation, Refractoriness to 100% O2, Anatomical Shunts, Alveolar Gas Equation, and A-a Oxygen Gradient Foundations.
-- **[Block 2: Questions 051–100](Block2_Questions_051_100.md)**: Differential Diagnosis Algorithm of Hypoxemia: Normal A-a Gradient Hypoxemia (High Altitude, Opioid Overdose, Benzodiazepine/Barbiturate Toxicity, Guillain-Barré, Myasthenia Gravis Crisis, ALS, Kyphoscoliosis, Flail Chest, Pickwickian Syndrome) vs Elevated A-a Gradient Hypoxemia Responsive to O2 (Asthma, COPD, Chronic Bronchitis, Bronchiectasis, Cystic Fibrosis, Interstitial Lung Diseases including IPF, Asbestosis, Silicosis, Coal Worker's, Berylliosis, Sarcoidosis, Scleroderma, RA-ILD, Bleomycin/Amiodarone Toxicity, Hypersensitivity Pneumonitis, Pulmonary Embolism) vs Elevated A-a Gradient Hypoxemia Refractory to O2 / True Shunt (Dense Lobar Pneumonia, Resorption Atelectasis, ARDS, Flash Pulmonary Edema, Pulmonary Contusion, Amniotic Fluid Embolism, Fat Embolism, HAPE, Cyanotic Congenital Shunts: TGA, Truncus Arteriosus, TAPVR, and Eisenmenger Syndrome).
-- **[Block 3: Questions 101–150](Block3_Questions_101_150.md)**: Advanced Alveolar Gas Equation (FiO2 variations, 3 ATA HBOT, Diet & R variations), Quantitative Shunt Fraction (Berggren & Dissolved O2 shortcut), Physiological Dead Space (Enghoff / Bohr), Fowler Single-Breath Nitrogen Washout, Closing Volume & Closing Capacity (Aging, Supine posture, Small airway disease), ARDS Critical Care Mechanics (Berlin definition, Prone positioning, PEEP titration, Neuromuscular blockade, V-V ECMO, V-A ECMO & Harlequin syndrome), Diffusion vs Perfusion Limitations (N2O, CO, O2 at rest/exercise/altitude, Roughton-Forster equation), DLCO Diagnostic Algorithm (Emphysema vs Asthma vs Chronic Bronchitis, IPF vs Kyphoscoliosis, Alveolar Hemorrhage, Anemia correction), Shunt Hemodynamics (Qp/Qs Fick calculations, Differential Cyanosis), Dynamic Airway Compression, Equal Pressure Point (EPP), and Flow-Volume Loops.
+### 分卷文档结构与试题索引
+
+| 测试分卷 | 题号区间 | 核心考查维度 | 完成题数 | 文件链接 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Block 1** | Q001 – Q050 | **基础医学核心机制、组织胚胎与生化识别** | 50 / 50 | [Block1_Questions_001_050.md](./Block1_Questions_001_050.md) |
+| **Block 2** | Q051 – Q100 | **疾病发生机理、药物靶点与微生物免疫** | 50 / 50 | [Block2_Questions_051_100.md](./Block2_Questions_051_100.md) |
+| **Block 3** | Q101 – Q150 | **多学科深度整合推理与精细机制鉴别** | 50 / 50 | [Block3_Questions_101_150.md](./Block3_Questions_101_150.md) |

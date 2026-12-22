@@ -1,15 +1,19 @@
-# Chapter 32: Gastrointestinal Overview & Motility (胃肠总论与消化道动力学)
+# Ch32_Gastrointestinal_Overview_and_Motility
+## 生理学全科 (Preclinical Physiology) — USMLE Step 1 升级版题库 (v2 NBME Standard)
 
-## Overview & Syllabus Structure
-This chapter comprises **150 board-style USMLE Step 1 questions** meticulously engineered according to Kaplan Medical Physiology and First Aid 2025 guidelines. Designed for mastery of the enteric nervous system, gastrointestinal pacemakers and electrophysiology, deglutition, esophageal motility and disorders (achalasia, GERD, spasms, scleroderma), gastric motility and emptying dynamics (gastroparesis, dumping syndrome, MMC, hypertrophic pyloric stenosis), intestinal motility (segmentation vs peristalsis, SIBO, colonic haustrations and mass movements), defecation reflex, Hirschsprung disease, intestinal obstruction vs pseudo-obstruction (Ogilvie syndrome), irritable bowel syndrome, and gastrointestinal prokinetic and laxative pharmacology.
+> **升级状态**: **100% 全部完成 (150 / 150 题)**
+> **考纲参考**: First Aid 2025 Organ Physiology & Kaplan Preclinical Physiology 2023
+> **命题标准**: USMLE Step 1 v2 8 大质控金标准 + 9 项出题自检清单 (30% Easy / 50% Moderate / 20% Hard)
+> **选项规范**: 严格 A–E 同质化精炼选项，彻底消除长度线索与 Step 2 CK 临床管理越界
+> **总字符数**: **744,350 字符**（单题平均 4,962 字符）
+> **底层引擎**: 本地 `MedGemma 2 26B-A4B MoE IT (Q8_0)` + Quadro RTX 8000 | 云端 Token 消耗: $0.00
 
-### Structure:
-- **Block 1 (Questions 001-050)**: Enteric Nervous System Plexuses (Auerbach vs Meissner), Interstitial Cells of Cajal (c-kit/CD117, BER Slow Wave Gradients), Excitatory (ACh, Substance P) vs Inhibitory (VIP, NO) Neurotransmitters, Deglutition Reflex & UES, Primary vs Secondary Peristalsis, LES Receptive Relaxation, Achalasia (Pathology, Chicago Classification, Chagas Disease), GERD (tLESRs, Hiatal Hernias, Barrett Esophagus, 24-hr pH-Impedance), Esophageal Spasms (DES, Jackhammer), Systemic Sclerosis (Scleroderma Esophagus), and Esophageal Diverticula (Zenker Killian Triangle).
-- **Block 2 (Questions 051-100)**: Gastric Receptive Relaxation & Fundic Accommodation (Vagovagal Reflex, VIP/NO), Post-Vagotomy Motility, Antral Trituration & Retropulsion (Sieve Function), Gastric Emptying Kinetics (Liquids vs Solids, Osmolality, Acid/Secretin, Fat/CCK), Diabetic Gastroparesis (Vagal Neuropathy, nNOS/ICC Loss, Glycemic Mismatch), Prokinetics (Metoclopramide, Erythromycin Tachyphylaxis), Early vs Late Dumping Syndrome (Incretin Surge), Migrating Motor Complex (Phases I-IV, Motilin Housekeeping Waves), Infantile Hypertrophic Pyloric Stenosis (Pathophysiology, Olive Mass, Paradoxical Aciduria, Ultrasound, Preop Resuscitation), and GI Motility Peptides (Ghrelin, PYY Ileal Brake, GLP-1, Neurotensin, VIPoma, Gastrinoma, Somatostatinoma, Glucagonoma, Carcinoid Syndrome & Heart Disease).
-- **Block 3 (Questions 101-150)**: Small Intestinal Segmentation vs Peristalsis, Bayliss-Starling Law of the Intestine (Ascending ACh/Substance P vs Descending NO/VIP), Gastroileal Reflex, Ileocecal Sphincter Barrier Mechanics, Small Intestinal Bacterial Overgrowth (SIBO, Bile Acid Deconjugation, B12/Folate Dynamics, Breath Testing), Colonic Haustral Contractions vs Mass Movements, Gastrocolic Reflex, Defecation Reflex (RAIR, IAS vs EAS, Puborectalis Sling Angle), Hirschsprung Disease (Arrest of Neural Crest Migration, RET Mutation, Spastic Aganglionic Segment, Squirt Sign, Suction Biopsy AChE/Calretinin, Absent RAIR, HAEC Enterocolitis), Mechanical SBO (Adhesions, Strangulation Cascade, Closed-Loop, Gallstone Ileus Rigler Triad, Intussusception Ultrasound Target Sign, Meckel Diverticulum), Paralytic Ileus vs Ogilvie Syndrome (Laplace's Law, Cecal Perforation Risk, IV Neostigmine), Irritable Bowel Syndrome (Rome IV, Visceral Hypersensitivity, Linaclotide GC-C Agonist, Lubiprostone ClC-2 Activator, Alosetron 5-HT3 Antagonist), and Laxative Pharmacology (Bulk, Osmotic PEG/Lactulose, Stimulant Senna/Melanosis Coli, Docusate, PAMORAs Naloxegol, Pelvic Floor Dyssynergia, Volvulus Sigmoid vs Cecal, Toxic Megacolon iNOS, C. difficile Toxin A/B and Fidaxomicin).
+---
 
-### Verified File Manifest:
-1. `Block1_Questions_001_050.md` - Questions 1 to 50
-2. `Block2_Questions_051_100.md` - Questions 51 to 100
-3. `Block3_Questions_101_150.md` - Questions 101 to 150
-4. `README.md` - Chapter Overview & Topic Index
+### 分卷文档结构与试题索引
+
+| 测试分卷 | 题号区间 | 核心考查维度 | 完成题数 | 文件链接 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Block 1** | Q001 – Q050 | **基础医学核心机制、组织胚胎与生化识别** | 50 / 50 | [Block1_Questions_001_050.md](./Block1_Questions_001_050.md) |
+| **Block 2** | Q051 – Q100 | **疾病发生机理、药物靶点与微生物免疫** | 50 / 50 | [Block2_Questions_051_100.md](./Block2_Questions_051_100.md) |
+| **Block 3** | Q101 – Q150 | **多学科深度整合推理与精细机制鉴别** | 50 / 50 | [Block3_Questions_101_150.md](./Block3_Questions_101_150.md) |

@@ -2,9 +2,9 @@
 
 An authentic, offline-first USMLE Step 1 examination and learning platform engineered with a **Warm Neumorphism** tactile design system.
 
-## 📖 Question Bank Architecture (24,150 Questions across 161 Chapters)
+## 📖 Question Bank Architecture (v2 NBME Standard — 24,900 Questions across 166 Chapters)
 
-The platform provides **100% full coverage of all 7 foundational USMLE Step 1 disciplines**:
+The platform provides **100% full coverage of all 7 foundational USMLE Step 1 disciplines** built from the 12 Step 1 `* QA` source folders (**166 chapters × 150 Qs = 24,900 v2 NBME-standard questions**):
 
 ### 1. Pathology (33 Chapters, 4,950 Questions)
 - **General Pathology (`step 1-Pathology/`, Ch01 - Ch14, 2,100 Qs)**:
@@ -67,15 +67,15 @@ The platform provides **100% full coverage of all 7 foundational USMLE Step 1 di
   - `Ch24_Lysosomal_Storage_and_Peroxisomal_Diseases/` (150 Qs)
   - `Ch25_Clinical_Nutrition_Inborn_Errors_of_Metabolism_and_Hypoglycemia/` (150 Qs)
 
-### 4. Physiology (35 Chapters, 5,250 Questions)
-- **Foundational Physiology (`step 1-Physiology/`, Ch01 - Ch34, 5,100 Qs)**:
-  - **Cellular & Neuromuscular** (Ch01 - Ch06, 900 Qs): Fluids, RMP & Ion Equilibrium, Action Potentials & Synapses, Cardiac Action Potentials, Excitation-Contraction Coupling, Skeletal Muscle Mechanics.
+### 4. Physiology (40 Chapters, 6,000 Questions)
+- **Foundational Physiology (`step 1-Physiology/`, 39 Chapters, 5,850 Qs)**:
+  - **Cellular & Neuromuscular** (Ch01 - Ch06 + `Ch05b`, 1,050 Qs): Fluids, RMP & Ion Equilibrium, Action Potentials & Synapses, Cardiac Action Potentials, Excitation-Contraction Coupling (+ supplemental `Ch05b_Excitation_Contraction_Coupling_and_Muscle_Mechanics`), Skeletal Muscle Mechanics.
   - **Cardiovascular & Hemodynamics** (Ch07 - Ch11, 750 Qs): Hemodynamics, Cardiac Muscle Mechanics, CV Regulation & Guyton Curves, Local Blood Flow Regulation, Cardiac Cycle & Valvular Disease.
   - **Respiratory Physiology** (Ch12 - Ch15, 600 Qs): Lung Mechanics, Alveolar-Blood Gas Exchange, O2/CO2 Transport & Ventilatory Control, V/Q Matching & Hypoxemia.
   - **Renal Physiology & Acid-Base** (Ch16 - Ch20, 750 Qs): Renal Structure & GFR, Solute Transport, GFR Estimation & Clearance, Regional Nephron Transport, Acid-Base Regulation & Disorders.
-  - **Endocrine Physiology** (Ch21 - Ch29, 1,350 Qs): General Endocrine Principles, Anterior Pituitary, Posterior Pituitary, Adrenal Cortex, Adrenal Medulla, Endocrine Pancreas, Calcium/Phosphate Control, Thyroid, GH/Puberty.
+  - **Endocrine Physiology** (Ch21 - Ch29 + `Ch23b`, 1,500 Qs): General Endocrine Principles, Anterior Pituitary, Posterior Pituitary (+ supplemental `Ch23b_Posterior_Pituitary_Gland`), Adrenal Cortex, Adrenal Medulla, Endocrine Pancreas, Calcium/Phosphate Control, Thyroid, GH/Puberty.
   - **Reproductive Physiology** (Ch30 - Ch31, 300 Qs): Male Reproductive Physiology, Female Reproductive Physiology.
-  - **Gastrointestinal Physiology** (Ch32 - Ch34, 450 Qs): GI Overview & Motility, GI Secretions, GI Digestion & Absorption.
+  - **Gastrointestinal Physiology** (Ch32 - Ch34 + `Ch32b`/`Ch33b`/`Ch34b`, 900 Qs): GI Overview & Motility, GI Secretions, GI Digestion & Absorption (each with supplemental NBME v2 set).
 - **Exercise & Environmental Physiology (`Exercise and Environmental Physiology QA/`, Ch35, 150 Qs)**:
   - `Ch35_Exercise_Physiology_and_Extreme_Environment_Acclimatization/` (150 Qs)
 
@@ -110,16 +110,18 @@ The platform provides **100% full coverage of all 7 foundational USMLE Step 1 di
 ---
 
 ## 🎨 UI/UX Features ([DESIGN.md](DESIGN.md))
-- **Warm Neumorphism Style**: Sculpted bone-clay tactile surfaces (`#ebe7df`) with unified 315° directional light vector.
-- **Multi-Discipline Switching**: Instantly switch between all 7 USMLE Step 1 disciplines: Pathology, Pharmacology, Biochemistry & Genetics, Physiology, Anatomy & Embryology, Behavioral Science & Psychiatry, and Microbiology & Immunology.
+- **Warm Neumorphism Style**: Sculpted bone-clay tactile surfaces (`#eae6de`) with unified directional light vector and Warm Dark Eye-Care Mode.
+- **Multi-Discipline Switching**: Instantly switch between all 7 USMLE Step 1 disciplines.
 - **USMLE Test Blocks**: Filter questions by 50-question examination blocks (`Block 1`, `Block 2`, `Block 3`) or full chapter mode (`All 150`).
 - **Real-Time Question Navigator**: Dynamic 50/150 question grid tracking Correct (Emerald), Incorrect (Coral), Flagged (Gold Star), and Unanswered states.
-- **4-Tier In-Depth Explanations**:
-  - Educational Objective / USMLE High-Yield Takeaway
-  - Clinical Vignette Breakdown & Key Clues (题干与题眼拆解)
-  - Physiological/Pathophysiological Deep-Dive (机制深度剖析)
-  - Full Distractor Analysis (全干扰项逐一深度纠错剖析)
-- **Clinical Exam Tools**: Interactive Countdown & Stopwatch timer, Tutor Mode / Timed Exam mode, Normal Labs reference drawer, and persistent progress saving in LocalStorage.
+- **v2 NBME-Standard Rich Explanations (Offline-First)**:
+  - Clinical Vignette Breakdown & Mechanistic Clues
+  - Foundational Science & Pathophysiologic Mechanism Deep-Dive
+  - Full Distractor Analysis (A–E)
+  - High-Yield Foundational Comparison Matrix (responsive HTML tables, light & dark themed)
+  - Educational Objective & High-Yield Pearl callout card
+  - Built-in offline LaTeX-to-Unicode/HTML symbol rendering (`↑`, `↓`, `→`, `α`/`β`/`γ`, `<sub>`/`<sup>`, fractions)
+- **Clinical Exam Tools**: Interactive Countdown & Stopwatch timer, Tutor Mode / Timed Exam mode, Normal Labs reference drawer, Calculator, Highlighter, Option Strikethrough, and persistent progress saving in LocalStorage.
 
 ---
 

@@ -1,20 +1,19 @@
-# Chapter 20: Population Genetics
-# 第二十章：医学遗传学：群体遗传学、哈代-温伯格定律与平衡偏移 (全套 150 题超深度解析题库)
+# Ch20_Medical_Genetics_Population_Genetics
+## 生物化学与医学遗传学 (Biochemistry & Medical Genetics) — USMLE Step 1 升级版题库 (v2 NBME Standard)
 
-> **教材对照标准**：
-> - *Kaplan Medical Preclinical Biochemistry and Medical Genetics Review 2023*: Part II: Ch 2 (pp. 331–344)
-> - *First Aid for the USMLE Step 1 2025 (35e)*: Genetics: Population Genetics (pp. 64–65)
-> - **题库体量**：**共 150 题** (当前已就绪: 150/150 题)，采用 USMLE 标准 Block 分卷形式（每卷 50 题）。
-> - **解析水准**：**超深度五重解析**（题干题眼逐句拆解、生化/分子/遗传机制深度推导、全干扰项 A–E 逐一深度纠错溯源、高频考点鉴别小结 Educational Objective）。
+> **升级状态**: **100% 全部完成 (150 / 150 题)**
+> **考纲参考**: First Aid 2025 Biochemistry & Kaplan Preclinical Biochemistry/Genetics 2023
+> **命题标准**: USMLE Step 1 v2 8 大质控金标准 + 9 项出题自检清单 (30% Easy / 50% Moderate / 20% Hard)
+> **选项规范**: 严格 A–E 同质化精炼选项，彻底消除长度线索与 Step 2 CK 临床管理越界
+> **总字符数**: **727,934 字符**（单题平均 4,852 字符）
+> **底层引擎**: 本地 `MedGemma 2 26B-A4B MoE IT (Q8_0)` + Quadro RTX 8000 | 云端 Token 消耗: $0.00
 
 ---
 
-## 分卷测试块快速导航 (Block Navigation)
+### 分卷文档结构与试题索引
 
-| 测试块编号 | 分卷文件链接 | 涵盖题目范围 | 题量 | 完成度 |
-| :---: | :--- | :---: | :---: | :---: |
-| **Block 1** | [**Block1_Questions_001_050.md**](./Block1_Questions_001_050.md) | Question 001 – 050 | 50 题 | 50/50 |
-| **Block 2** | [**Block2_Questions_051_100.md**](./Block2_Questions_051_100.md) | Question 051 – 100 | 50 题 | 50/50 |
-| **Block 3** | [**Block3_Questions_101_150.md**](./Block3_Questions_101_150.md) | Question 101 – 150 | 50 题 | 50/50 |
-
-**全章总计：150 道 USMLE Step 1 标准病例题目，全部配备五重超深度解析与全干扰项纠错。**
+| 测试分卷 | 题号区间 | 核心考查维度 | 完成题数 | 文件链接 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Block 1** | Q001 – Q050 | **基础医学核心机制、组织胚胎与生化识别** | 50 / 50 | [Block1_Questions_001_050.md](./Block1_Questions_001_050.md) |
+| **Block 2** | Q051 – Q100 | **疾病发生机理、药物靶点与微生物免疫** | 50 / 50 | [Block2_Questions_051_100.md](./Block2_Questions_051_100.md) |
+| **Block 3** | Q101 – Q150 | **多学科深度整合推理与精细机制鉴别** | 50 / 50 | [Block3_Questions_101_150.md](./Block3_Questions_101_150.md) |

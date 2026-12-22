@@ -1,15 +1,19 @@
-# Chapter 29: Growth Hormone, IGF-1, Somatostatin, and Pubertal Physiology (生长激素、IGF-1与青春期发育生理学)
+# Ch29_Growth_GH_and_Puberty
+## 生理学全科 (Preclinical Physiology) — USMLE Step 1 升级版题库 (v2 NBME Standard)
 
-## Overview & Syllabus Structure
-This chapter comprises **150 board-style USMLE Step 1 questions** meticulously engineered according to Kaplan Medical Physiology and First Aid 2025 guidelines. Designed for mastery of the somatotropic axis, growth plate chondrogenesis, metabolic counter-regulation, pubertal neuroendocrinology, and disorders of growth and sexual maturation.
+> **升级状态**: **100% 全部完成 (150 / 150 题)**
+> **考纲参考**: First Aid 2025 Organ Physiology & Kaplan Preclinical Physiology 2023
+> **命题标准**: USMLE Step 1 v2 8 大质控金标准 + 9 项出题自检清单 (30% Easy / 50% Moderate / 20% Hard)
+> **选项规范**: 严格 A–E 同质化精炼选项，彻底消除长度线索与 Step 2 CK 临床管理越界
+> **总字符数**: **753,007 字符**（单题平均 5,020 字符）
+> **底层引擎**: 本地 `MedGemma 2 26B-A4B MoE IT (Q8_0)` + Quadro RTX 8000 | 云端 Token 消耗: $0.00
 
-### Structure:
-- **Block 1 (Questions 001-050)**: Hypothalamic-Pituitary-Somatotropic Axis, GHRH (Gs-cAMP-PKA), Somatostatin (Gi-cAMP/GIRK), Ghrelin (GHSR-1a), Pulsatile GH Secretion during Slow-Wave Sleep, Dynamic Provocative Testing (OGTT, ITT, Arginine, Glucagon), GHR Dimerization, and JAK2-STAT5b Signaling.
-- **Block 2 (Questions 051-100)**: IGF-1 Biology, IGF-1R RTK Signaling (PI3K-Akt vs MAPK), IGF-2 Decoy Receptor, IGFBPs and Ternary Complexes, Epiphyseal Zonal Histology, Dual Effector Model, Estrogen-Driven Epiphyseal Fusion (ER-alpha/Aromatase Deficiency), Achondroplasia, and Metabolic Divergence.
-- **Block 3 (Questions 101-150)**: Pubertal Physiology: Adrenarche vs Gonadarche, KNDy Neurons (Kisspeptin), Leptin Energy Sensing, Tanner Staging Chronology, Precocious Puberty (Central vs Peripheral, McCune-Albright, Testotoxicosis), Delayed Puberty (Turner, Klinefelter, CDGP, Kallmann Syndrome), and Pituitary Lesions.
+---
 
-### Verified File Manifest:
-1. `Block1_Questions_001_050.md` - Questions 1 to 50
-2. `Block2_Questions_051_100.md` - Questions 51 to 100
-3. `Block3_Questions_101_150.md` - Questions 101 to 150
-4. `README.md` - Chapter Overview & Topic Index
+### 分卷文档结构与试题索引
+
+| 测试分卷 | 题号区间 | 核心考查维度 | 完成题数 | 文件链接 |
+| :--- | :--- | :--- | :--- | :--- |
+| **Block 1** | Q001 – Q050 | **基础医学核心机制、组织胚胎与生化识别** | 50 / 50 | [Block1_Questions_001_050.md](./Block1_Questions_001_050.md) |
+| **Block 2** | Q051 – Q100 | **疾病发生机理、药物靶点与微生物免疫** | 50 / 50 | [Block2_Questions_051_100.md](./Block2_Questions_051_100.md) |
+| **Block 3** | Q101 – Q150 | **多学科深度整合推理与精细机制鉴别** | 50 / 50 | [Block3_Questions_101_150.md](./Block3_Questions_101_150.md) |
